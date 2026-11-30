@@ -66,7 +66,7 @@ h3 { font-size: clamp(1.26rem, 1.95vw, 1.8rem); }
 .site-header { position: sticky; z-index: 20; top: 0; background: #fff; box-shadow: 0 1px 0 #00000014; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: clamp(15px, 2.2vw, 38px); min-height: 78px; }
 .brand { flex: 0 0 auto; display: flex; align-items: center; }
-.brand img { width: auto; height: 54px; }
+.brand img { width: auto; height: 65px; }
 .desktop-nav { display: flex; align-self: stretch; gap: clamp(14px, 2.1vw, 31px); margin-left: auto; }
 .desktop-nav a { position: relative; display: grid; align-items: center; font-weight: 750; font-size: .9rem; }
 .desktop-nav a::after { position: absolute; bottom: 0; left: 0; right: 0; content: ""; height: 3px; background: var(--yellow); transform: scaleX(0); transition: transform .2s; }
@@ -247,7 +247,7 @@ h3 { font-size: clamp(1.26rem, 1.95vw, 1.8rem); }
   .desktop-nav, .header-cta { display: none; }
   .menu-button { display: grid; }
   .header-inner { min-height: 70px; }
-  .brand img { height: 47px; }
+  .brand img { height: 52px; }
   .service-grid, .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .process-line { grid-template-columns: repeat(4, minmax(0, 1fr)); }
