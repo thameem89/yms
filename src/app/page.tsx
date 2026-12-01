@@ -28,7 +28,7 @@ export default function Home() {
         <div className="home-hero-copy">
           <SectionLabel>YMS Engineering LLC</SectionLabel>
           <h1>Engineering complex steel structures.</h1>
-          <p>Over 30 years of structural steel expertise, delivering design, fabrication and installation solutions for major projects across the UAE and KSA.</p>
+          <p>Over 30 years of structural steel expertise, delivering design, fabrication and installation solutions for major projects across the UAE and GCC.</p>
           <div className="button-row">
             <ButtonLink href="/projects" withIcon={false}>Explore Our Projects</ButtonLink>
             <ButtonLink href="#services" variant="outline" withIcon={false}>Our Capabilities</ButtonLink>
@@ -41,7 +41,7 @@ export default function Home() {
     <section className="section wrap split home-intro" id="about">
       <div><SectionLabel>About YMS Engineering</SectionLabel><h2>Structural steel, from design to installation</h2></div>
       <div>
-        <p className="lead">From our Dubai Industrial Park facility, we deliver hot-rolled structural steel and pre-engineered buildings for the UAE and Saudi Arabia.</p>
+        <p className="lead">From our {company.industrialCity} facility, we deliver hot-rolled structural steel and pre-engineered buildings for the UAE and GCC.</p>
         <p>Our work spans high-rise towers, bridges, workshops, warehouses and shopping malls, as well as steel stairs, canopies and mild steel fit-out.</p>
         <Link className="text-link" href="/about">About YMS Engineering</Link>
       </div>
@@ -67,9 +67,9 @@ export default function Home() {
     </div></section>
 
     <section className="facility-feature" id="facilities">
-      <div className="facility-feature-photo"><Photo image="facilities/exterior" alt="YMS Engineering factory exterior in Dubai Industrial Park" sizes="(max-width: 760px) 100vw, 55vw" /></div>
+      <div className="facility-feature-photo"><Photo image="facilities/exterior" alt={`YMS Engineering factory exterior in ${company.industrialCity}`} sizes="(max-width: 760px) 100vw, 55vw" /></div>
       <div className="facility-feature-copy">
-        <SectionLabel>Dubai Industrial Park</SectionLabel><h2>Our factory and equipment</h2>
+        <SectionLabel>{company.industrialCity}</SectionLabel><h2>Our factory and equipment</h2>
         <p>CNC beam processing, welding and assembly, overhead cranes, dedicated blasting and painting bays, and on-site dispatch.</p>
         <ButtonLink href="/facilities" withIcon={false}>Explore Our Facilities</ButtonLink>
       </div>

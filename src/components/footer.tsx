@@ -14,7 +14,7 @@ export function Footer() {
       </div>
       <nav aria-label="Footer navigation"><h2>Explore</h2>{navigation.slice(1).map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}<Link href="/career">Careers</Link></nav>
       <nav aria-label="Footer services"><h2>Capabilities</h2>{services.map(({ slug, name }) => <Link key={slug} href={"/services/" + slug}>{name}</Link>)}</nav>
-      <address><h2>{company.name}</h2><p>{company.park}<br />{company.city}, {company.country}<br />P.O. Box {company.poBox}</p>
+      <address><h2>{company.name}</h2><p>{company.industrialCity}<br />{company.city}, {company.country}<br />P.O. Box {company.poBox}</p>
         <a href={"tel:" + company.tel}>{company.phone}</a><a href={"mailto:" + company.email}>{company.email}</a>
         <a href={directionsUrl} className="footer-directions">Get directions <Icon name="external" size={15} /></a>
       </address>

@@ -28,7 +28,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <main id="main">{children}</main>
     <Footer />
     <JsonLd data={{ "@context": "https://schema.org", "@graph": [
-      { "@type": "Organization", "@id": absolute("/#organization"), name: company.name, url: company.url, logo: absolute("/brand/yms-logo.svg"), email: company.email, telephone: company.tel, address: { "@type": "PostalAddress", postOfficeBoxNumber: company.poBox, streetAddress: company.park + ", DM Plot " + company.plot, addressLocality: company.city, addressCountry: "AE" } },
+      { "@type": "Organization", "@id": absolute("/#organization"), name: company.name, url: company.url, logo: absolute("/brand/yms-logo.svg"), email: company.email, telephone: company.tel, address: { "@type": "PostalAddress", postOfficeBoxNumber: company.poBox, streetAddress: company.industrialCity + ", DM Plot " + company.plot, addressLocality: company.city, addressCountry: "AE" } },
       { "@type": "WebSite", "@id": absolute("/#website"), url: company.url, name: company.name, publisher: { "@id": absolute("/#organization") } },
     ] }} />
   </body></html>;

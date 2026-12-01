@@ -4,7 +4,7 @@ import { ContactBand, PageHero, SectionLabel } from "@/components/visual";
 import { company, principles, process, sectors } from "@/data/company";
 import { pageMetadata } from "@/lib/seo";
 
-const intro = "More than 30 years of structural steel experience, with a factory and in-house design team in Dubai Industrial Park.";
+const intro = `More than 30 years of structural steel experience, with a factory and in-house design team in ${company.industrialCity}.`;
 export const metadata = pageMetadata("About YMS Engineering", intro, "/about", "facilities/workshop");
 
 export default function About() {
@@ -13,12 +13,12 @@ export default function About() {
     <section className="section wrap split">
       <div><SectionLabel>Who we are</SectionLabel><h2>One team from design to erection</h2>
         <p className="lead">YMS Engineering LLC grew out of Yousuf Machines &amp; Structurals LLC as an expanded structural steel division.</p>
-        <p>We work on hot-rolled structural steel and pre-engineered buildings across the UAE and Saudi Arabia. Our projects span high-rise, residential, commercial, infrastructure and industrial work.</p>
+        <p>We work on hot-rolled structural steel and pre-engineered buildings across the UAE and GCC. Our projects span high-rise, residential, commercial, infrastructure and industrial work.</p>
         <p>Our in-house technical team works with clients, consultants and main contractors to coordinate design, fabrication, abrasive blasting, painting, fireproofing and installation.</p>
-        <p>Our head office and factory share a site in {company.park}, with steel fabrication workshops, CNC machinery, dedicated finishing booths and space for storage and dispatch.</p>
+        <p>Our head office and factory share a site in {company.industrialCity}, with steel fabrication workshops, CNC machinery, dedicated finishing booths and space for storage and dispatch.</p>
         <ButtonLink href="/facilities" variant="dark">Explore Our Facilities</ButtonLink>
       </div>
-      <figure className="feature-photo"><div><Photo image="facilities/exterior" alt="YMS Engineering office and factory building" sizes="(max-width: 760px) 100vw, 50vw" /></div><figcaption>{company.park}, Dubai</figcaption></figure>
+      <figure className="feature-photo"><div><Photo image="facilities/exterior" alt="YMS Engineering office and factory building" sizes="(max-width: 760px) 100vw, 50vw" /></div><figcaption>{company.industrialCity}, Dubai</figcaption></figure>
     </section>
     <section className="section dark-section"><div className="wrap"><SectionLabel>What we do</SectionLabel><h2>From design to handover</h2><ol className="process-line">{process.map((stage) => <li key={stage}>{stage}</li>)}</ol></div></section>
     <section className="section wrap split align-start"><div><SectionLabel>Markets</SectionLabel><h2>Industries we serve</h2><p>Our teams work across building and infrastructure sectors, with the scope adapted to each project.</p><ButtonLink href="/projects" variant="dark">Explore Our Projects</ButtonLink></div><ul className="sector-list">{sectors.map((sector) => <li key={sector}>{sector}</li>)}</ul></section>

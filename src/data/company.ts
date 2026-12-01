@@ -1,3 +1,5 @@
+const industrialCity = "Dubai Industrial City";
+
 export const company = {
   name: "YMS Engineering LLC",
   url: "https://www.ymsengineering.com",
@@ -8,14 +10,14 @@ export const company = {
   poBox: "37701",
   plot: "5320221",
   district: "Saih Shuaib-3",
-  park: "Dubai Industrial Park",
+  industrialCity,
   city: "Dubai",
   country: "United Arab Emirates",
   coordinates: { latitude: 24.8359922, longitude: 55.0758532 },
   region: "UAE & GCC",
-  facilityArea: { value: 202300, unit: "sq ft", label: "Dubai Industrial Park site" },
+  facilityArea: { value: 202300, unit: "sq ft", label: `${industrialCity} site` },
   fabricationCapacity: { limit: "Up to 2,000", unit: "tons/month", qualifier: "Depending on project type." },
-  description: "With over 30 years of structural steel experience, YMS Engineering designs, fabricates and installs steelwork for high-rise, infrastructure, commercial and industrial projects across the UAE and Saudi Arabia.",
+  description: "With over 30 years of structural steel experience, YMS Engineering designs, fabricates and installs steelwork for high-rise, infrastructure, commercial and industrial projects across the UAE and GCC.",
 };
 
 export const companyClaimsForReview = {

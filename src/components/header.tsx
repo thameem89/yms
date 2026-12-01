@@ -18,7 +18,7 @@ export function Header() {
 
   return <>
     <div className="utility"><div className="wrap utility-inner">
-      <span><Icon name="pin" size={15} /> Dubai Industrial Park, UAE</span>
+      <span><Icon name="pin" size={15} /> {company.industrialCity}, UAE</span>
       <div><a href={"tel:" + company.tel}><Icon name="phone" size={14} />{company.phone}</a><a href={"mailto:" + company.email}><Icon name="mail" size={15} />{company.email}</a></div>
     </div></div>
     <header className="site-header">

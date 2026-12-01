@@ -7,7 +7,7 @@ import { enquiryTypes } from "@/lib/enquiries";
 import { enquiryMailAvailable } from "@/lib/enquiry-mail";
 import { pageMetadata } from "@/lib/seo";
 
-const intro = "Contact our Dubai Industrial Park office to discuss structural steel engineering, fabrication, erection and finishing.";
+const intro = `Contact our ${company.industrialCity} office to discuss structural steel engineering, fabrication, erection and finishing.`;
 export const metadata = pageMetadata("Contact YMS Engineering", intro, "/contact", "facility-office");
 
 export default async function Contact({ searchParams }: { searchParams: Promise<{ type?: string | string[] }> }) {
@@ -18,7 +18,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
     <section className="section wrap contact-layout">
       <div><SectionLabel>Dubai head office</SectionLabel><h2>Reach our team</h2>
         <address className="contact-address">
-          <div><Icon name="pin" /><div><strong>{company.name}</strong><br />P.O. Box {company.poBox}<br />DM Plot {company.plot}, {company.district}<br />{company.park}<br />{company.city}, {company.country}</div></div>
+          <div><Icon name="pin" /><div><strong>{company.name}</strong><br />P.O. Box {company.poBox}<br />DM Plot {company.plot}, {company.district}<br />{company.industrialCity}<br />{company.city}, {company.country}</div></div>
           <div><Icon name="phone" /><div><a href={"tel:" + company.tel}>{company.phone}</a><br />Fax {company.fax}</div></div>
           <div><Icon name="mail" /><a href={"mailto:" + company.email}>{company.email}</a></div>
         </address>

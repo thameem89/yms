@@ -1,5 +1,7 @@
+import { company } from "@/data/company";
+
 export const facilities = [
-  { title: "Corporate & engineering office", image: "facilities/exterior", alt: "YMS Engineering site exterior in Dubai Industrial Park", text: "The office houses engineering, project management, estimating and QA/QC alongside the corporate teams. The design and drawing office coordinates with the workshop and site teams." },
+  { title: "Corporate & engineering office", image: "facilities/exterior", alt: `YMS Engineering site exterior in ${company.industrialCity}`, text: "The office houses engineering, project management, estimating and QA/QC alongside the corporate teams. The design and drawing office coordinates with the workshop and site teams." },
   { title: "Fabrication workshop", image: "facilities/workshop", alt: "YMS fabrication workshop with overhead cranes", text: "The workshop handles heavy plated fabrication, hot-rolled sections and secondary steelwork. Overhead cranes move sections and assemblies between work areas." },
   { title: "CNC cutting and drilling", image: "facilities/beam-line", alt: "Kaltenbach KDX 2015 CNC beam line at the YMS facility", text: "Automatic sawing and drilling lines process structural beams. CNC profile cutting and plate punching prepare steel for assembly." },
   { title: "Welding and assembly", image: "facilities/automatic-welding", alt: "Automatic welding line and roller conveyor at YMS Engineering", text: "Automatic submerged arc welding supports built-up steelwork. The workshops also use semi-automatic submerged arc equipment and MIG, TIG and stud welding machines." },
