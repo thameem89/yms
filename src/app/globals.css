@@ -116,6 +116,9 @@ h3 { font-size: clamp(1.26rem, 1.95vw, 1.8rem); }
 .feature-photo > div::after { content: ""; position: absolute; right: 0; bottom: 0; height: 4px; width: 72px; background: var(--yellow); }
 .feature-photo img, .detail-photo img, .service-photo img, .project-photo img, .gallery-image img, .facility-feature-photo img { object-fit: cover; }
 .feature-photo figcaption, .caption { margin-top: 9px; color: var(--text); font-size: .82rem; }
+.director-portrait > div { aspect-ratio: auto; }
+.director-portrait img { width: 100%; height: auto; }
+.director-portrait figcaption strong { color: var(--ink); font-size: 1rem; }
 .service-grid, .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 27px); }
 .service-card { background: white; border: 1px solid var(--border); min-width: 0; }
 .service-card a, .project-card a { display: block; height: 100%; }
