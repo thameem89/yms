@@ -51,16 +51,6 @@ const legacyProjects: Project[] = [
 
 export const projects = [...presentationProjects, ...legacyProjects];
 
-export const gallerySlugs = [
-  "dubai-creek-residences", "al-habtoor-palace", "dubai-marina-mall", "dubai-district-cooling-plant",
-  "dubai-international-airport-concourse", "saadiyat-beach-villas", "abu-dhabi-international-airport", "sheikh-zayed-bridge", "royal-amwaj-resort",
-];
-
-export const projectGallery = gallerySlugs.flatMap((slug) => {
-  const project = projects.find((item) => item.slug === slug);
-  return project?.image ? [{ image: project.image, caption: project.imageAlt ?? project.name }] : [];
-});
-
 export const additionalProjectPhotos: Record<string, { image: MediaKey; caption: string }[]> = {
   "world-trade-center-abu-dhabi": [{ image: "wtc-home", caption: "World Trade Center, podium exterior" }],
 };

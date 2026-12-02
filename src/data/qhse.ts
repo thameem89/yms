@@ -1,3 +1,8 @@
+export const policyDocuments = {
+  quality: "/policies/quality-policy.pdf",
+  hse: "/policies/hse-policy.pdf",
+};
+
 export const qhse = [
   { title: "Quality", text: "Standardized procedures and regular audits help YMS control its work and identify opportunities for improvement across engineering, fabrication and site delivery." },
   { title: "Health", text: "YMS assesses workplace health hazards and uses occupational-health monitoring for relevant personnel to identify issues early." },

@@ -68,7 +68,7 @@ h3 { font-size: clamp(1.26rem, 1.95vw, 1.8rem); }
 .brand { flex: 0 0 auto; display: flex; align-items: center; }
 .brand img { width: auto; height: 65px; }
 .desktop-nav { display: flex; align-self: stretch; gap: clamp(14px, 2.1vw, 31px); margin-left: auto; }
-.desktop-nav a { position: relative; display: grid; align-items: center; font-weight: 750; font-size: .9rem; }
+.desktop-nav a { position: relative; display: grid; align-items: center; font-weight: 750; font-size: .9rem; white-space: nowrap; }
 .desktop-nav a::after { position: absolute; bottom: 0; left: 0; right: 0; content: ""; height: 3px; background: var(--yellow); transform: scaleX(0); transition: transform .2s; }
 .desktop-nav a:hover::after, .desktop-nav a[aria-current]::after { transform: scaleX(1); }
 .header-cta .button { min-height: 43px; padding: 10px 15px; white-space: nowrap; }
@@ -121,6 +121,9 @@ h3 { font-size: clamp(1.26rem, 1.95vw, 1.8rem); }
 .service-card a, .project-card a { display: block; height: 100%; }
 .service-photo, .project-photo { position: relative; isolation: isolate; aspect-ratio: 1.66; overflow: hidden; background: var(--ink); }
 .service-photo img, .project-photo img { transition: transform .35s ease; }
+.service-photo > svg { position: absolute; inset: 0; margin: auto; color: var(--yellow); }
+.signature-projects .project-photo { aspect-ratio: 1.4; background: var(--paper); }
+.signature-projects .project-photo img { object-fit: contain; }
 .service-card a:hover img, .project-card a:hover img { transform: scale(1.045); }
 .service-card-body { display: flex; align-items: start; justify-content: space-between; gap: 8px; padding: 20px; }
 .project-card-body { padding: 15px 0 21px; border-bottom: 1px solid var(--border); }
@@ -238,16 +241,20 @@ h3 { font-size: clamp(1.26rem, 1.95vw, 1.8rem); }
 .legal-content { max-width: 780px; }
 .legal-content h2 { font-size: clamp(1.55rem, 2.6vw, 2.25rem); margin-bottom: 12px; }
 .legal-content p + h2 { margin-top: 32px; }
+.policy-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.policy-links .button { margin-top: 0; }
 
 @media (max-width: 1130px) {
   .header-inner { gap: 16px; }
   .desktop-nav { gap: 15px; }
 }
-@media (max-width: 960px) {
+@media (max-width: 1020px) {
   .desktop-nav, .header-cta { display: none; }
   .menu-button { display: grid; }
   .header-inner { min-height: 70px; }
   .brand img { height: 52px; }
+}
+@media (max-width: 960px) {
   .service-grid, .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .process-line { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -289,8 +296,6 @@ h3 { font-size: clamp(1.26rem, 1.95vw, 1.8rem); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
-
-.gallery-entry { margin-top: 22px; }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -427,12 +432,17 @@ h3 { font-size: clamp(1.26rem, 1.95vw, 1.8rem); }
 .equipment-list li { break-inside: avoid; padding-block: 3px; }
 .equipment-group .gallery-tile { border: 1px solid var(--border); }
 .equipment-group .gallery-image { aspect-ratio: 1.95; }
+.surface-preparation-photos .gallery-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.surface-preparation-photos .gallery-image { aspect-ratio: 2.05; }
 
 .engineering-checks { margin-top: 14px; }
 .engineering-checks > div { padding-block: 13px; border-top: 1px solid var(--border); }
 .engineering-checks dt { font-weight: 800; }
 .engineering-checks dd { margin-top: 4px; color: var(--text); }
 .engineering-methodology .lead + h3 { margin-top: 22px; }
+.engineering-model { max-width: 430px; margin-top: 24px; }
+.engineering-model > div { aspect-ratio: 1.62; background: #fff; }
+.engineering-model img { object-fit: contain; }
 .software-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
 .software-list li { padding: 5px 10px; border: 1px solid #ccc8bd; }
 .engineering-process-intro { margin-top: 16px; color: #e7e4df; }

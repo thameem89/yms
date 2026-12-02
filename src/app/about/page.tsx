@@ -18,7 +18,7 @@ export default function About() {
         <p>Our head office and factory share a site in {company.industrialCity}, with steel fabrication workshops, CNC machinery, dedicated finishing booths and space for storage and dispatch.</p>
         <ButtonLink href="/facilities" variant="dark">Explore Our Facilities</ButtonLink>
       </div>
-      <figure className="feature-photo"><div><Photo image="facilities/exterior" alt="YMS Engineering office and factory building" sizes="(max-width: 760px) 100vw, 50vw" /></div><figcaption>{company.industrialCity}, Dubai</figcaption></figure>
+      <figure className="feature-photo"><div><Photo image="facility-office" alt="YMS Engineering office and factory building" sizes="(max-width: 760px) 100vw, 50vw" /></div><figcaption>{company.industrialCity}, Dubai</figcaption></figure>
     </section>
     <section className="section dark-section"><div className="wrap"><SectionLabel>What we do</SectionLabel><h2>From design to handover</h2><ol className="process-line">{process.map((stage) => <li key={stage}>{stage}</li>)}</ol></div></section>
     <section className="section wrap split align-start"><div><SectionLabel>Markets</SectionLabel><h2>Industries we serve</h2><p>Our teams work across building and infrastructure sectors, with the scope adapted to each project.</p><ButtonLink href="/projects" variant="dark">Explore Our Projects</ButtonLink></div><ul className="sector-list">{sectors.map((sector) => <li key={sector}>{sector}</li>)}</ul></section>

@@ -1,4 +1,6 @@
+import { Photo } from "@/components/photo";
 import { SectionLabel } from "@/components/visual";
+import { designModel } from "@/data/services";
 
 const checks = [
   ["Member stress", "The methodology identifies a utilization ratio below 0.9 as a member stress check target. Acceptance depends on the design basis and project requirements."],
@@ -19,6 +21,10 @@ export function EngineeringMethodology() {
         <p className="lead">The project design basis sets the applicable code and edition. YMS’s documented methodology cites AISC 360-16, ASCE 7-16 and the Dubai Building Code (DBC).</p>
         <h3>Engineering software</h3>
         <ul className="software-list"><li>STAAD.Pro</li><li>IDEA StatiCa</li><li>Tekla</li></ul>
+        <figure className="feature-photo engineering-model">
+          <div><Photo {...designModel} sizes="(max-width: 480px) 90vw, 430px" /></div>
+          <figcaption>3D model of the Petrojet workshop frame</figcaption>
+        </figure>
       </div>
       <div>
         <h3>Engineering checks</h3>

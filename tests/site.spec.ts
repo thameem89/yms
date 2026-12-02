@@ -14,6 +14,9 @@ test("primary navigation and detail routes", async ({ page, isMobile }) => {
     await trigger.click();
   }
   const nav = page.getByRole("navigation", { name: isMobile ? "Mobile navigation" : "Main navigation", exact: true });
+  await expect(nav.getByRole("link")).toHaveText([
+    "Home", "Mission / Vision", "About", "Services", "Facilities", "Projects", "QHSE", "Careers", "Contact",
+  ]);
   await nav.getByRole("link", { name: "Services" }).click();
   await expect(page).toHaveURL("/services");
 
@@ -25,6 +28,7 @@ test("primary navigation and detail routes", async ({ page, isMobile }) => {
   await expect(page.getByLabel("Enquiry type")).toHaveValue("Fabrication");
 
   await page.goto("/projects");
+  await expect(page.getByRole("heading", { name: "Project gallery", exact: true })).toHaveCount(0);
   await page.getByRole("button", { name: "Aviation", exact: true }).click();
   await expect(page.getByRole("button", { name: "Aviation", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".project-card")).toHaveCount(4);
@@ -36,8 +40,8 @@ test("primary navigation and detail routes", async ({ page, isMobile }) => {
 });
 
 test("gallery opens, moves between images and restores focus", async ({ page, isMobile }) => {
-  await page.goto("/projects#gallery");
-  const tile = page.getByRole("button", { name: "View photo: Dubai Creek Residences" });
+  await page.goto("/facilities/machinery-equipment");
+  const tile = page.getByRole("button", { name: "View photo: Kaltenbach KDX 2015" });
   await tile.click();
   const viewer = page.getByRole("dialog", { name: "Project photo viewer" });
   await expect(viewer).toBeVisible();
@@ -51,10 +55,24 @@ test("gallery opens, moves between images and restores focus", async ({ page, is
   } else {
     await page.keyboard.press("ArrowRight");
   }
-  await expect(viewer.getByRole("img", { name: "Al Habtoor Palace" })).toBeVisible();
+  await expect(viewer.getByRole("img", { name: "Kaltenbach KBS 1551" })).toBeVisible();
   await viewer.getByRole("button", { name: "Close gallery" }).click();
   await expect(viewer).not.toBeVisible();
   await expect(tile).toBeFocused();
+});
+
+test("QHSE links open the signed policy PDFs", async ({ page, request }) => {
+  await page.goto("/qhse");
+  for (const [label, path] of [
+    ["Read Our Quality Policy (PDF)", "/policies/quality-policy.pdf"],
+    ["Read Our HSE Policy (PDF)", "/policies/hse-policy.pdf"],
+  ]) {
+    await expect(page.getByRole("link", { name: label, exact: true })).toHaveAttribute("href", path);
+    const response = await request.get(path);
+    expect(response.ok()).toBeTruthy();
+    expect(response.headers()["content-type"]).toContain("application/pdf");
+    expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  }
 });
 
 test("contact validates and prepares a complete email draft without a provider", async ({ page, request }) => {
@@ -143,6 +161,8 @@ test("permanent legacy redirects and custom 404", async ({ request, page }) => {
     ["/what-we-do", "/facilities"],
     ["/fabrication", "/services/steel-fabrication"],
     ["/project-list", "/projects"],
+    ["/gallery", "/projects"],
+    ["/project-gallery", "/projects"],
     ["/copy-of-disclaimer", "/qhse"],
     ["/copy-of-quality-policy", "/disclaimer"],
     ["/copy-of-career", "/career#vacancies"],
@@ -161,8 +181,9 @@ test("sitemap routes render and internal links are covered", async ({ request },
   test.skip(testInfo.project.name === "mobile", "The sitemap and response metadata are viewport-independent.");
   const sitemap = await request.get("/sitemap.xml");
   const urls = [...(await sitemap.text()).matchAll(/<loc>(https:\/\/www\.ymsengineering\.com[^<]+)<\/loc>/g)].map((match) => match[1]);
-  expect(urls).toHaveLength(55);
+  expect(urls).toHaveLength(56);
   const paths = new Set(urls.map((url) => new URL(url).pathname));
+  expect(paths.size).toBe(urls.length);
   const titles = new Set<string>();
   for (const url of urls) {
     const path = new URL(url).pathname;
@@ -179,7 +200,9 @@ test("sitemap routes render and internal links are covered", async ({ request },
     expect(html, path).toContain('name="description"');
     expect(html.match(/<h1[ >]/g), path).toHaveLength(1);
     for (const [, href] of html.matchAll(/<a[^>]+href="(\/[^"]*)"/g)) {
-      expect(paths.has(href.split(/[#?]/)[0]), path + " → " + href).toBeTruthy();
+      const target = href.split(/[#?]/)[0];
+      if (target.startsWith("/policies/") && target.endsWith(".pdf")) continue;
+      expect(paths.has(target), path + " → " + href).toBeTruthy();
     }
   }
   expect(await (await request.get("/robots.txt")).text()).toContain("https://www.ymsengineering.com/sitemap.xml");
@@ -201,8 +224,9 @@ test("key photos load and key pages pass basic accessibility scans", async ({ pa
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
     if (path !== "/contact") {
-      const heroImage = page.locator("main section").first().locator("img").first();
-      await expect.poll(() => heroImage.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBeTruthy();
+      const photo = path === "/services/design-engineering" ? page.locator(".engineering-model img") : page.locator("main section").first().locator("img").first();
+      await photo.scrollIntoViewIfNeeded();
+      await expect.poll(() => photo.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBeTruthy();
     }
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     expect(results.violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) })), path).toEqual([]);
@@ -228,6 +252,9 @@ test("signature projects distinguish project imagery and scope", async ({ page }
     "Al Habtoor Tower", "DAMAC Bay 2", "25hours Heimat",
     "Al Habtoor Grand Residences", "Burj Azizi Site Bridge", "City Walk Bridge Gantry",
   ]);
+  for (const [index, file] of ["tower-render", "tower-render", "tower-render", "tower-render", "bridge-site"].entries()) {
+    await expect(cards.nth(index).locator("img")).toHaveAttribute("src", new RegExp(file + "\\.webp"));
+  }
   await expect(page.getByText("Depending on project type.", { exact: true })).toBeVisible();
   await cards.first().getByRole("link").click();
   await expect(page).toHaveURL("/projects/al-habtoor-tower");

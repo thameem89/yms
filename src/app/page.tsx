@@ -55,10 +55,9 @@ export default function Home() {
       </dl>
     </div>
 
-    <section className="section wrap" id="projects">
+    <section className="section wrap signature-projects" id="projects">
       <div className="section-top"><h2>Signature projects</h2><Link className="text-link" href="/projects">View all projects</Link></div>
       <ProjectCards entries={signatureProjects} />
-      <div className="gallery-entry" id="projectgallery"><Link className="text-link" href="/projects#gallery">Browse the project gallery</Link></div>
     </section>
 
     <section className="section light-section" id="services"><div className="wrap">
@@ -67,7 +66,7 @@ export default function Home() {
     </div></section>
 
     <section className="facility-feature" id="facilities">
-      <div className="facility-feature-photo"><Photo image="facilities/exterior" alt={`YMS Engineering factory exterior in ${company.industrialCity}`} sizes="(max-width: 760px) 100vw, 55vw" /></div>
+      <div className="facility-feature-photo"><Photo image="facility-office" alt={`YMS Engineering factory exterior in ${company.industrialCity}`} sizes="(max-width: 760px) 100vw, 55vw" /></div>
       <div className="facility-feature-copy">
         <SectionLabel>{company.industrialCity}</SectionLabel><h2>Our factory and equipment</h2>
         <p>CNC beam processing, welding and assembly, overhead cranes, dedicated blasting and painting bays, and on-site dispatch.</p>

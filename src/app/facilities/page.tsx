@@ -6,7 +6,7 @@ import { facilities } from "@/data/facilities";
 import { pageMetadata } from "@/lib/seo";
 
 const intro = `Steel fabrication, CNC beam processing and protective finishing at our ${company.industrialCity} facility.`;
-const image = "facilities/exterior";
+const image = "facility-office";
 export const metadata = pageMetadata("Fabrication Facilities in Dubai", intro, "/facilities", image);
 
 export default function Facilities() {

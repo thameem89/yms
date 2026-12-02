@@ -1,6 +1,16 @@
+export const designModel = {
+  image: "projects/petrojet-peb-workshop-habshan/peb-model",
+  alt: "3D structural steel model of the Petrojet workshop frame",
+} as const;
+
+export const surfacePreparationPhotos = [
+  { image: "facilities/automatic-blasting", caption: "Automatic blasting machine and roller conveyor" },
+  { image: "facilities/blasting-booth", caption: "Manual abrasive blasting in a dedicated booth" },
+] as const;
+
 export const services = [
   {
-    slug: "design-engineering", name: "Design & Engineering", image: "facilities/beam-line", alt: "CNC beam line that processes detailed steelwork in the YMS workshop",
+    slug: "design-engineering", name: "Design & Engineering", ...designModel,
     source: "/design", category: "Engineering", enquiryType: "Engineering / Design",
     intro: "In-house structural design and detailing for steel packages from fabrication through erection.",
     detail: "Our in-house engineers and detailers develop structural steel designs against the project brief. They coordinate member and connection details with the workshop and site teams, then produce drawings for fabrication and erection.",
@@ -14,7 +24,7 @@ export const services = [
     capabilities: ["Built-up and hot-rolled steel sections", "Pre-engineered structures and piping", "Staircases, platforms and handrails", "Material and dimensional inspection before dispatch"],
   },
   {
-    slug: "installation-erection", name: "Installation & Erection", image: "erection", alt: "Structural steel members installed at a project site",
+    slug: "installation-erection", name: "Installation & Erection", image: "projects/al-habtoor-tower/steel-beam-installation", alt: "Structural steel beam being installed at Al Habtoor Tower",
     source: "/erection", category: "Site delivery", enquiryType: "Erection",
     intro: "Planned and coordinated on-site erection, from lifting to alignment and finishing.",
     detail: "Our site teams prepare method statements and erection drawings, coordinate lifting equipment and plan temporary supports. Experienced team leads oversee installation and the alignment and bolting of steel members.",
@@ -28,14 +38,14 @@ export const services = [
     capabilities: ["Abrasive blasting and surface preparation", "Project-specific primers and multi-coat systems", "Coating application, drying and inspection", "Quality-control records and inspection reports"],
   },
   {
-    slug: "fireproofing", name: "Fireproofing", image: "fireproofing", alt: "Fireproofing application shown by YMS Engineering",
+    slug: "fireproofing", name: "Fireproofing", image: null, alt: "",
     source: "/fireproofing", category: "Finishing", enquiryType: "Fireproofing",
     intro: "Intumescent and cementitious fire protection systems for structural steel.",
     detail: "YMS applies passive fire protection to structural steel according to project requirements. The team works with intumescent coatings that expand under heat and spray-applied cementitious systems.",
     capabilities: ["Intumescent coatings", "Cementitious fireproofing", "Application to structural steel", "Coordination with the specified fire protection system"],
   },
   {
-    slug: "surface-preparation", name: "Surface Preparation", image: "surface", alt: "Surface preparation and blasting equipment",
+    slug: "surface-preparation", name: "Surface Preparation", image: "facilities/automatic-blasting", alt: "Automatic blasting machine and roller conveyor at the YMS facility",
     source: "/what-we-do", category: "Finishing", enquiryType: "Surface Preparation",
     intro: "Abrasive blasting and painting in dedicated finishing areas.",
     detail: "Dedicated blasting and painting booths accommodate built-up and hot-rolled sections. The facility supports shot blasting, manual blast cleaning and airless spraying for steel requiring surface preparation and coating.",

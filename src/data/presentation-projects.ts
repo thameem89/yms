@@ -228,4 +228,7 @@ export const presentationProjects = [
   }, "piperack-frame", "piperack-steelwork"),
 ];
 
-export const signatureProjects = presentationProjects.slice(0, 6);
+export const signatureProjects = presentationProjects.slice(0, 6).map((project) => {
+  const photo = project.photos?.find(({ image }) => image.endsWith("/tower-render")) ?? project.hero;
+  return photo ? { ...project, image: photo.image, imageAlt: photo.caption } : project;
+});
