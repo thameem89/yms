@@ -7,6 +7,20 @@ export const metadata = pageMetadata("Mission & Vision", intro, "/mission-vision
 export default function MissionVision() {
   return <>
     <PageHero title="Mission & vision" label="Mission / Vision" intro={intro} href="/mission-vision" />
+    <section className="section light-section" aria-labelledby="managing-directors-message">
+      <div className="wrap legal-content">
+        <h2 id="managing-directors-message">Managing Director’s message</h2>
+        <figure>
+          <blockquote>
+            <p>With the grace of God, we have relied on the knowledge that hard work and perseverance is only followed by success.</p>
+            <p>Since 1984, we have strived to serve the market with the most economically demanding service with unique quality that has not been experienced before.</p>
+            <p>We enhance our operations and look for improvement to ensure that consistency and positive experience will be present for our customers, partners, suppliers and employees. Leveraging synergies across YMS Engineering and associate companies aided us in achieving a result of world class services in the UAE and the GCC. We will continue to operate in this competitive market knowing our uniqueness, clear vision and strategy that is valued by our customers.</p>
+            <p>I would like to take this opportunity to say that by putting your trust in our hands, motivates us to strive for excellence and to deliver you with the best services, solutions and applications, that will not let you down.</p>
+          </blockquote>
+          <figcaption className="caption"><strong>Babu K Lonappan</strong><br />Managing Director</figcaption>
+        </figure>
+      </div>
+    </section>
     <section className="section wrap split align-start">
       <div>
         <h2>Our mission</h2>
