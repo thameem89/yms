@@ -628,5 +628,35 @@
     "slide": 8,
     "width": 292,
     "height": 173
+  },
+  "engineering/tekla/multi-storey-steel-frame": {
+    "source": "Client-supplied Tekla screenshot",
+    "width": 1600,
+    "height": 757
+  },
+  "engineering/tekla/floor-and-roof-framing": {
+    "source": "Client-supplied Tekla screenshot",
+    "width": 1600,
+    "height": 757
+  },
+  "engineering/tekla/high-rise-structure": {
+    "source": "Client-supplied Tekla screenshot",
+    "width": 1600,
+    "height": 757
+  },
+  "engineering/tekla/portal-frame-and-roof-bracing": {
+    "source": "Client-supplied Tekla screenshot",
+    "width": 1600,
+    "height": 757
+  },
+  "engineering/tekla/curved-steel-floor-framing": {
+    "source": "Client-supplied Tekla screenshot",
+    "width": 1600,
+    "height": 841
+  },
+  "engineering/tekla/steel-bridge-framing": {
+    "source": "Client-supplied Tekla screenshot",
+    "width": 1600,
+    "height": 757
   }
 }

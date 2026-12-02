@@ -8,7 +8,7 @@ export function ServiceCards({ entries = services }: { entries?: readonly (typeo
   return <div className="service-grid">{entries.map(({ slug, name, image, alt, intro, category }) =>
     <article className="service-card" key={slug}>
       <Link href={"/services/" + slug} prefetch={false}>
-        <div className="service-photo">{image ? <Photo image={image} alt={alt} sizes="(max-width: 620px) 100vw, (max-width: 960px) 50vw, 33vw" /> : <Icon name="shield" size={44} />}</div>
+        <div className={slug === "design-engineering" ? "service-photo tekla-model-preview" : "service-photo"}>{image ? <Photo image={image} alt={alt} sizes="(max-width: 620px) 100vw, (max-width: 960px) 50vw, 33vw" /> : <Icon name="shield" size={44} />}</div>
         <div className="service-card-body"><div><p className="tag">{category}</p><h3>{name}</h3><p>{intro}</p></div><span className="card-arrow"><Icon name="external" /></span></div>
       </Link>
     </article>

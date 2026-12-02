@@ -1,7 +1,11 @@
-export const designModel = {
-  image: "projects/petrojet-peb-workshop-habshan/peb-model",
-  alt: "3D structural steel model of the Petrojet workshop frame",
-} as const;
+export const teklaModels = [
+  { image: "engineering/tekla/multi-storey-steel-frame", caption: "Multi-storey steel frame" },
+  { image: "engineering/tekla/floor-and-roof-framing", caption: "Multi-storey floor and roof framing" },
+  { image: "engineering/tekla/high-rise-structure", caption: "High-rise structural model" },
+  { image: "engineering/tekla/portal-frame-and-roof-bracing", caption: "Portal frame and roof bracing" },
+  { image: "engineering/tekla/curved-steel-floor-framing", caption: "Curved steel floor framing" },
+  { image: "engineering/tekla/steel-bridge-framing", caption: "Steel bridge framing" },
+] as const;
 
 export const surfacePreparationPhotos = [
   { image: "facilities/automatic-blasting", caption: "Automatic blasting machine and roller conveyor" },
@@ -10,7 +14,7 @@ export const surfacePreparationPhotos = [
 
 export const services = [
   {
-    slug: "design-engineering", name: "Design & Engineering", ...designModel,
+    slug: "design-engineering", name: "Design & Engineering", image: teklaModels[0].image, alt: "Tekla model of a multi-storey steel frame",
     source: "/design", category: "Engineering", enquiryType: "Engineering / Design",
     intro: "In-house structural design and detailing for steel packages from fabrication through erection.",
     detail: "Our in-house engineers and detailers develop structural steel designs against the project brief. They coordinate member and connection details with the workshop and site teams, then produce drawings for fabrication and erection.",

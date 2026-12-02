@@ -219,12 +219,25 @@ test("layout has no horizontal overflow at target widths", async ({ page, isMobi
   }
 });
 
+test("Design & Engineering displays all six Tekla models", async ({ page }) => {
+  await page.goto("/services/design-engineering");
+  const models = page.getByRole("region", { name: "Tekla 3D models" });
+  await expect(models.getByRole("button", { name: /^View photo:/ })).toHaveCount(6);
+  const bridge = models.getByRole("button", { name: "View photo: Steel bridge framing" });
+  await bridge.click();
+  const viewer = models.getByRole("dialog");
+  await expect(viewer.getByRole("img", { name: "Steel bridge framing" })).toBeVisible();
+  await expect(viewer.getByRole("img", { name: "Steel bridge framing" })).toHaveAttribute("src", /engineering%2Ftekla%2Fsteel-bridge-framing\.webp/);
+  await viewer.getByRole("button", { name: "Close gallery" }).click();
+  await expect(bridge).toBeFocused();
+});
+
 test("key photos load and key pages pass basic accessibility scans", async ({ page }) => {
   for (const path of ["/", "/projects", "/projects/al-habtoor-tower", "/facilities/machinery-equipment", "/services/design-engineering", "/contact"]) {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
     if (path !== "/contact") {
-      const photo = path === "/services/design-engineering" ? page.locator(".engineering-model img") : page.locator("main section").first().locator("img").first();
+      const photo = path === "/services/design-engineering" ? page.locator(".tekla-models .gallery-image img").first() : page.locator("main section").first().locator("img").first();
       await photo.scrollIntoViewIfNeeded();
       await expect.poll(() => photo.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBeTruthy();
     }

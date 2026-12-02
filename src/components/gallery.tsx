@@ -8,7 +8,7 @@ import { Photo } from "@/components/photo";
 
 type Entry = { image: MediaKey; caption: string };
 
-export function Gallery({ entries }: { entries: readonly Entry[] }) {
+export function Gallery({ entries, thumbnailSizes = "(max-width: 620px) 50vw, 33vw" }: { entries: readonly Entry[]; thumbnailSizes?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const start = useRef<number | null>(null);
   const [active, setActive] = useState(0);
@@ -24,7 +24,7 @@ export function Gallery({ entries }: { entries: readonly Entry[] }) {
       setActive(index);
       dialog.current?.showModal();
     }}>
-      <span className="gallery-image"><Photo image={image} alt="" sizes="(max-width: 620px) 50vw, 33vw" /><span className="card-arrow"><Icon name="plus" /></span></span><span>{caption}</span>
+      <span className="gallery-image"><Photo image={image} alt="" sizes={thumbnailSizes} /><span className="card-arrow"><Icon name="plus" /></span></span><span>{caption}</span>
     </button>)}</div>
     {item && <dialog ref={dialog} aria-label="Project photo viewer" className="gallery-dialog" onClick={(event) => {
       if (event.target === event.currentTarget) dialog.current?.close();
