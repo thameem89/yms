@@ -1,7 +1,9 @@
+import Image from "next/image";
 import { ButtonLink } from "@/components/actions";
 import { Photo } from "@/components/photo";
 import { ContactBand, PageHero, SectionLabel } from "@/components/visual";
 import { company, principles, process, sectors } from "@/data/company";
+import { mediaPath } from "@/lib/media";
 import { pageMetadata } from "@/lib/seo";
 
 const intro = `More than 30 years of structural steel experience, with a factory and in-house design team in ${company.industrialCity}.`;
@@ -23,31 +25,31 @@ export default function About() {
     <section className="section dark-section"><div className="wrap"><SectionLabel>What we do</SectionLabel><h2>From design to handover</h2><ol className="process-line">{process.map((stage) => <li key={stage}>{stage}</li>)}</ol></div></section>
     <section className="section wrap split align-start"><div><SectionLabel>Markets</SectionLabel><h2>Industries we serve</h2><p>Our teams work across building and infrastructure sectors, with the scope adapted to each project.</p><ButtonLink href="/projects" variant="dark">Explore Our Projects</ButtonLink></div><ul className="sector-list">{sectors.map((sector) => <li key={sector}>{sector}</li>)}</ul></section>
     <section className="section light-section" id="organization"><div className="wrap">
-      <div className="section-top"><h2>Organization structure</h2></div>
-      <ol className="organization-chart">
-        <li><span className="org-leader">Managing Director</span>
-          <ol><li><span className="org-leader">General Manager / Executive Director</span>
-            <ul className="org-branches">
-              <li><h3>Assistant General Manager</h3><ul>
-                <li>Design Engineering and Tekla Detailing</li>
-                <li>Business Development, Estimation and Quantity Surveying</li>
-                <li>Accounts, HR, Administration and Stores</li>
-                <li>IT and Digital Marketing</li>
-              </ul></li>
-              <li><h3>Quality and site safety</h3><ul>
-                <li>QA/QC Engineering and Inspection</li>
-                <li>Health, Safety and Environment (HSE)</li>
-              </ul></li>
-              <li><h3>Operations Manager</h3><ul>
-                <li>Project Management and Project Engineering, including site and erection teams</li>
-                <li>Procurement Engineering</li>
-                <li>Production Engineering, Production Supervision and shop floor teams</li>
-                <li>Painting and Blasting Supervision</li>
-              </ul></li>
-            </ul>
-          </li></ol>
-        </li>
-      </ol>
+      <div className="section-top"><h2>Organizational chart</h2></div>
+      <Image className="organization-chart-image" src={mediaPath("company/organizational-chart")} width={1280} height={720} alt="YMS Engineering organizational chart showing management, quality, safety, and operations reporting lines" unoptimized />
+      <details className="organization-chart-text">
+        <summary>Read the reporting structure</summary>
+        <p>The General Manager / Executive Director reports to the Managing Director. The Assistant General Manager and Operations Manager report to the General Manager / Executive Director.</p>
+        <h3>Assistant General Manager</h3>
+        <ul>
+          <li>Design Engineer<ul><li>Tekla Detailing Engineers</li></ul></li>
+          <li>Business Development Manager<ul><li>Estimation &amp; Design Engineer</li><li>Quantity Surveyors</li></ul></li>
+          <li>Sr. Accountant<ul><li>Human Resources Executive</li><li>Administrator</li><li>Stores In-Charge</li></ul></li>
+          <li>Sr. IT Admin &amp; Digital Marketing Executive</li>
+        </ul>
+        <h3>Quality and safety</h3>
+        <p>The chart connects both roles to the Assistant General Manager and Operations Manager.</p>
+        <ul><li>Sr. QA/QC Engineer<ul><li>Inspectors</li></ul></li><li>HSE Advisor</li></ul>
+        <h3>Operations Manager</h3>
+        <ul>
+          <li>Production Engineer<ul><li>Production Superintendent<ul>
+            <li>Production Supervisor<ul><li>Fabricators, Welders, Fitters, Machine Operators, Grinders and Gas Cutters</li></ul></li>
+            <li>Painting &amp; Blasting Supervisor<ul><li>Painters, Blasters and Painting Helpers</li></ul></li>
+          </ul></li></ul></li>
+          <li>Procurement Engineer</li>
+          <li>Projects Manager<ul><li>Project Engineers<ul><li>Project In-Charge<ul><li>Erection Team</li></ul></li></ul></li></ul></li>
+        </ul>
+      </details>
     </div></section>
     <section className="section"><div className="wrap"><SectionLabel>Our approach</SectionLabel><h2>How we work with clients</h2><div className="responsibility-grid">{principles.map(({ title, text }) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
     <ContactBand />

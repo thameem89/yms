@@ -1,4 +1,5 @@
 import { ButtonLink } from "@/components/actions";
+import { Gallery } from "@/components/gallery";
 import { Photo } from "@/components/photo";
 import { ContactBand, PageHero, SectionLabel } from "@/components/visual";
 import { company } from "@/data/company";
@@ -17,8 +18,11 @@ export default function Facilities() {
         <div><SectionLabel>{company.industrialCity}</SectionLabel><h2>Engineering and production on one site</h2><ButtonLink href="/facilities/machinery-equipment" variant="dark" withIcon={false}>Machinery &amp; Equipment</ButtonLink></div>
         <div><strong>{company.fabricationCapacity.limit} <small>{company.fabricationCapacity.unit}</small></strong><p>Fabrication capacity. {company.fabricationCapacity.qualifier}</p><p>{company.facilityArea.value.toLocaleString("en-US")} sq ft site · DM Plot {company.plot}</p></div>
       </div>
-      <div className="facility-list">{facilities.map(({ title, image, alt, text }) => <article className="split facility-item" key={title}>
-        <div className="detail-photo"><Photo image={image} alt={alt} sizes="(max-width: 760px) 100vw, 50vw" /></div><div><h3>{title}</h3><p>{text}</p></div>
+      <div className="facility-list">{facilities.map(({ title, photos, text }) => <article className="split facility-item" key={title}>
+        {photos.length === 1
+          ? <div className="detail-photo"><Photo image={photos[0].image} alt={photos[0].caption} sizes="(max-width: 760px) 100vw, 50vw" /></div>
+          : <div className="facility-photos"><Gallery entries={photos} thumbnailSizes="(max-width: 760px) 100vw, (max-width: 1150px) 50vw, 25vw" /></div>}
+        <div><h3>{title}</h3><p>{text}</p></div>
       </article>)}</div>
     </section>
     <ContactBand />

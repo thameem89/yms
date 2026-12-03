@@ -7,11 +7,6 @@ export const teklaModels = [
   { image: "engineering/tekla/steel-bridge-framing", caption: "Steel bridge framing" },
 ] as const;
 
-export const surfacePreparationPhotos = [
-  { image: "facilities/automatic-blasting", caption: "Automatic blasting machine and roller conveyor" },
-  { image: "facilities/blasting-booth", caption: "Manual abrasive blasting in a dedicated booth" },
-] as const;
-
 export const services = [
   {
     slug: "design-engineering", name: "Design & Engineering", image: teklaModels[0].image, alt: "Tekla model of a multi-storey steel frame",

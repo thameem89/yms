@@ -5,7 +5,8 @@ import { ButtonLink, Icon } from "@/components/actions";
 import { Gallery } from "@/components/gallery";
 import { ContactBand, JsonLd, PageHero, SectionLabel } from "@/components/visual";
 import { enquiryLink } from "@/lib/enquiries";
-import { services, surfacePreparationPhotos } from "@/data/services";
+import { surfacePreparationPhotos } from "@/data/facilities";
+import { services } from "@/data/services";
 import { absolute, pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };

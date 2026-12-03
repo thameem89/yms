@@ -4,6 +4,7 @@ export const company = {
   name: "YMS Engineering LLC",
   url: "https://www.ymsengineering.com",
   email: "info@yms-uae.com",
+  hrEmail: "hr@yms-uae.com",
   phone: "+971 4 2433446",
   tel: "+97142433446",
   fax: "+971 4 4227962",

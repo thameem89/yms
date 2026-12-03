@@ -1,5 +1,5 @@
 import type { MediaKey } from "@/lib/media";
-import { presentationProjects } from "@/data/presentation-projects";
+import { presentationPortfolio, presentationProjects } from "@/data/presentation-projects";
 
 export type ProjectPhoto = {
   image: MediaKey;
@@ -50,6 +50,7 @@ const legacyProjects: Project[] = [
 ];
 
 export const projects = [...presentationProjects, ...legacyProjects];
+export const projectPortfolio = [...presentationPortfolio, ...legacyProjects];
 
 export const additionalProjectPhotos: Record<string, { image: MediaKey; caption: string }[]> = {
   "world-trade-center-abu-dhabi": [{ image: "wtc-home", caption: "World Trade Center, podium exterior" }],
