@@ -20,7 +20,7 @@ export const services = [
     source: "/fabrication", category: "Fabrication", enquiryType: "Fabrication",
     intro: "CNC processing, assembly and welding for structural and secondary steelwork.",
     detail: "From approved shop drawings and material procurement through dispatch, our workshops fabricate steelwork to the project specification. CNC plasma cutting, bandsaws and plate rolling support material preparation, followed by assembly, welding and dimensional inspection.",
-    capabilities: ["Built-up and hot-rolled steel sections", "Pre-engineered structures and piping", "Staircases, platforms and handrails", "Material and dimensional inspection before dispatch"],
+    capabilities: ["Built-up and hot-rolled steel structures", "Pre-engineered structures and piping", "Staircases, platforms and handrails", "Architectural steel works", "Material and dimensional inspection before dispatch"],
   },
   {
     slug: "installation-erection", name: "Installation & Erection", image: "projects/al-habtoor-tower/steel-beam-installation", alt: "Structural steel beam being installed at Al Habtoor Tower",
@@ -37,7 +37,7 @@ export const services = [
     capabilities: ["Abrasive blasting and surface preparation", "Project-specific primers and multi-coat systems", "Coating application, drying and inspection", "Quality-control records and inspection reports"],
   },
   {
-    slug: "fireproofing", name: "Fireproofing", image: null, alt: "",
+    slug: "fireproofing", name: "Fireproofing", image: "services/fireproofing-application", alt: "Worker applying fireproofing to a steel member",
     source: "/fireproofing", category: "Finishing", enquiryType: "Fireproofing",
     intro: "Intumescent and cementitious fire protection systems for structural steel.",
     detail: "YMS applies passive fire protection to structural steel according to project requirements. The team works with intumescent coatings that expand under heat and spray-applied cementitious systems.",

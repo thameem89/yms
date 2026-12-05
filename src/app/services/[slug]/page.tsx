@@ -32,10 +32,11 @@ export default async function Service({ params }: Props) {
   const service = await getService(params);
   const href = "/services/" + service.slug;
   const engineering = service.slug === "design-engineering";
+  const showPhotoCaption = service.slug === "installation-erection" || service.slug === "fireproofing";
   const showBlasting = service.slug === "surface-preparation" || service.slug === "protective-coating";
   return <>
     <PageHero title={service.name} label={service.name} intro={service.intro} href={href} parent={{ name: "Services", href: "/services" }}
-      image={engineering ? undefined : service.image ?? undefined} alt={service.alt} photoCaption={service.slug === "installation-erection" ? service.alt : undefined} />
+      image={engineering ? undefined : service.image} alt={service.alt} photoCaption={showPhotoCaption ? service.alt : undefined} />
     <section className="section wrap split align-start">
       <div><SectionLabel>{service.category}</SectionLabel><h2>{engineering ? "In-house design & detailing" : "What we deliver"}</h2><p className="lead">{service.detail}</p><ButtonLink href={enquiryLink(service.enquiryType)} variant="dark">Enquire About This Service</ButtonLink></div>
       <ul className="check-list" aria-label="Service capabilities">{service.capabilities.map((item) => <li key={item}><Icon name="check" />{item}</li>)}</ul>

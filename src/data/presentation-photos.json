@@ -204,18 +204,62 @@
   ],
   "oxygen-gym-al-khawaneej": [
     {
+      "image": "projects/oxygen-gym-al-khawaneej/pqd-exterior",
+      "caption": "Oxygen Gym exterior at night in Al Khawaneej",
+      "category": "Project Overview"
+    },
+    {
+      "image": "projects/oxygen-gym-al-khawaneej/pqd-interior",
+      "caption": "Oxygen Gym interior and exposed steel fit-out",
+      "category": "Project Overview"
+    },
+    {
       "image": "projects/oxygen-gym-al-khawaneej/interior-fit-out",
       "caption": "Exposed steel fit-out inside Oxygen Gym",
       "category": "Installation / Site Works"
     },
     {
-      "image": "projects/oxygen-gym-al-khawaneej/gym-exterior",
-      "caption": "Oxygen Gym exterior at night in Al Khawaneej",
+      "image": "projects/oxygen-gym-al-khawaneej/cantilever-truss",
+      "caption": "Cantilever truss visible during construction of Oxygen Gym",
+      "category": "Installation / Site Works"
+    }
+  ],
+  "eywa": [
+    {
+      "image": "projects/eywa/curved-steel-panel",
+      "caption": "Eywa curved architectural steel panel in the workshop",
+      "category": "Fabrication"
+    },
+    {
+      "image": "projects/eywa/curved-steel-assembly",
+      "caption": "Side view of a curved steel assembly for Eywa",
+      "category": "Fabrication"
+    },
+    {
+      "image": "projects/eywa/tubular-connections",
+      "caption": "Close-up of tubular connections on the Eywa steel assembly",
+      "category": "Fabrication"
+    },
+    {
+      "image": "projects/eywa/coated-steel-finish",
+      "caption": "Close-up of the coated finish on Eywa steelwork",
+      "category": "Fabrication"
+    },
+    {
+      "image": "projects/eywa/curved-tubular-members",
+      "caption": "Curved tubular steel members on an Eywa frame",
+      "category": "Fabrication"
+    }
+  ],
+  "oro24-health-club": [
+    {
+      "image": "projects/oro24-health-club/health-club-render",
+      "caption": "Architectural render of the ORO24 Health Club",
       "category": "Project Overview"
     },
     {
-      "image": "projects/oxygen-gym-al-khawaneej/cantilever-truss",
-      "caption": "Cantilever truss visible during construction of Oxygen Gym",
+      "image": "projects/oro24-health-club/health-club-steelwork",
+      "caption": "Steel framework at the ORO24 Health Club site",
       "category": "Installation / Site Works"
     }
   ],

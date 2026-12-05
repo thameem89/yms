@@ -11,6 +11,7 @@ export type Project = {
   slug: string;
   name: string;
   category: string;
+  additionalCategories?: readonly string[];
   location?: string;
   image?: MediaKey;
   imageAlt?: string;

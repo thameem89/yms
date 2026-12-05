@@ -42,7 +42,7 @@ export default function Home() {
       <div><SectionLabel>About YMS Engineering</SectionLabel><h2>Structural steel, from design to installation</h2></div>
       <div>
         <p className="lead">From our {company.industrialCity} facility, we deliver hot-rolled structural steel and pre-engineered buildings for the UAE and GCC.</p>
-        <p>Our work spans high-rise towers, bridges, workshops, warehouses and shopping malls, as well as steel stairs, canopies and mild steel fit-out.</p>
+        <p>Our work spans high-rise towers, bridges, airport hangars, workshops, warehouses and shopping malls. We also fabricate architectural steel structures, including stairs, canopies and mild steel fit-out.</p>
         <Link className="text-link" href="/about">About YMS Engineering</Link>
       </div>
     </section>
@@ -50,8 +50,8 @@ export default function Home() {
     <div className="capability-band">
       <dl className="wrap capability-grid home-stats">
         <div><dt>Structural steel experience</dt><dd><strong>30+ <small>years</small></strong></dd></div>
-        <div><dt>Fabrication capacity</dt><dd><strong>{company.fabricationCapacity.limit} <small>{company.fabricationCapacity.unit}</small></strong></dd><dd>{company.fabricationCapacity.qualifier}</dd></div>
-        <div><dt>{company.facilityArea.label}</dt><dd><strong>{company.facilityArea.value.toLocaleString("en-US")} <small>{company.facilityArea.unit}</small></strong></dd></div>
+        <div><dt>Annual fabrication capacity</dt><dd><strong>{company.fabricationCapacity.limit} <small>{company.fabricationCapacity.unit}</small></strong></dd><dd>{company.fabricationCapacity.qualifier}</dd></div>
+        <div><dt>{company.facilityArea.label}</dt><dd><strong>{company.facilityArea.size} <small>{company.facilityArea.unit}</small></strong></dd></div>
       </dl>
     </div>
 

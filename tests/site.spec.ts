@@ -181,7 +181,7 @@ test("sitemap routes render and internal links are covered", async ({ request },
   test.skip(testInfo.project.name === "mobile", "The sitemap and response metadata are viewport-independent.");
   const sitemap = await request.get("/sitemap.xml");
   const urls = [...(await sitemap.text()).matchAll(/<loc>(https:\/\/www\.ymsengineering\.com[^<]+)<\/loc>/g)].map((match) => match[1]);
-  expect(urls).toHaveLength(56);
+  expect(urls).toHaveLength(58);
   const paths = new Set(urls.map((url) => new URL(url).pathname));
   expect(paths.size).toBe(urls.length);
   const titles = new Set<string>();
@@ -232,6 +232,20 @@ test("Design & Engineering displays all six Tekla models", async ({ page }) => {
   await expect(bridge).toBeFocused();
 });
 
+test("architectural projects show the correct project photos and scope", async ({ page }) => {
+  await page.goto("/projects");
+  await page.getByRole("button", { name: "Architectural", exact: true }).click();
+  const cards = page.locator(".project-grid .project-card");
+  await expect(cards.locator("h3")).toHaveText(["Oxygen Gym, Al Khawaneej", "Eywa", "ORO24 Health Club"]);
+  await cards.nth(1).getByRole("link").click();
+  await expect(page).toHaveURL("/projects/eywa");
+  await expect(page.getByRole("button", { name: /^View photo:/ })).toHaveCount(5);
+
+  await page.goto("/projects/oxygen-gym-al-khawaneej");
+  await expect(page.getByRole("img", { name: "Oxygen Gym exterior at night in Al Khawaneej" })).toBeVisible();
+  await expect(page.getByText("Main Contractor", { exact: true })).toHaveCount(0);
+});
+
 test("key photos load and key pages pass basic accessibility scans", async ({ page }) => {
   for (const path of ["/", "/projects", "/projects/al-habtoor-tower", "/facilities/machinery-equipment", "/services/design-engineering", "/contact"]) {
     await page.goto(path);
@@ -269,6 +283,8 @@ test("signature projects distinguish project imagery and scope", async ({ page }
     await expect(cards.nth(index).locator("img")).toHaveAttribute("src", new RegExp(file + "\\.webp"));
   }
   await expect(page.getByText("Depending on project type.", { exact: true })).toBeVisible();
+  await expect(page.locator(".home-stats")).toContainText("Up to 25,000 tonnes/year");
+  await expect(page.locator(".home-stats")).toContainText("More than 200,000 sq ft");
   await cards.first().getByRole("link").click();
   await expect(page).toHaveURL("/projects/al-habtoor-tower");
   await expect(page.getByText("Steel embedments for outriggers.", { exact: true })).toBeVisible();

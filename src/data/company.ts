@@ -16,8 +16,8 @@ export const company = {
   country: "United Arab Emirates",
   coordinates: { latitude: 24.8359922, longitude: 55.0758532 },
   region: "UAE & GCC",
-  facilityArea: { value: 202300, unit: "sq ft", label: `${industrialCity} site` },
-  fabricationCapacity: { limit: "Up to 2,000", unit: "tons/month", qualifier: "Depending on project type." },
+  facilityArea: { size: "More than 200,000", unit: "sq ft", label: `${industrialCity} facility` },
+  fabricationCapacity: { limit: "Up to 25,000", unit: "tonnes/year", qualifier: "Depending on project type." },
   description: "With over 30 years of structural steel experience, YMS Engineering designs, fabricates and installs steelwork for high-rise, infrastructure, commercial and industrial projects across the UAE and GCC.",
 };
 

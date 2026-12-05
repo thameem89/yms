@@ -124,7 +124,7 @@ h3 { font-size: clamp(1.26rem, 1.95vw, 1.8rem); }
 .service-card a, .project-card a { display: block; height: 100%; }
 .service-photo, .project-photo { position: relative; isolation: isolate; aspect-ratio: 1.66; overflow: hidden; background: var(--ink); }
 .service-photo img, .project-photo img { transition: transform .35s ease; }
-.service-photo > svg { position: absolute; inset: 0; margin: auto; color: var(--yellow); }
+.service-photo .fireproofing-preview { object-position: center 12%; }
 .signature-projects .project-photo { aspect-ratio: 1.4; background: var(--paper); }
 .signature-projects .project-photo img, .project-photo.tower-render img { object-fit: contain; }
 .project-photo.tower-render { background: var(--paper); }

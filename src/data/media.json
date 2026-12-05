@@ -676,5 +676,59 @@
     "page": 42,
     "width": 486,
     "height": 287
+  },
+  "services/fireproofing-application": {
+    "source": "Client-supplied fireproofing photo",
+    "width": 738,
+    "height": 1133
+  },
+  "projects/oxygen-gym-al-khawaneej/pqd-exterior": {
+    "source": "YMS Engineering pre-qualification document",
+    "page": 72,
+    "width": 1230,
+    "height": 734
+  },
+  "projects/oxygen-gym-al-khawaneej/pqd-interior": {
+    "source": "YMS Engineering pre-qualification document",
+    "page": 72,
+    "width": 1232,
+    "height": 740
+  },
+  "projects/oro24-health-club/health-club-render": {
+    "source": "YMS Engineering pre-qualification document",
+    "page": 81,
+    "width": 677,
+    "height": 408
+  },
+  "projects/oro24-health-club/health-club-steelwork": {
+    "source": "YMS Engineering pre-qualification document",
+    "page": 81,
+    "width": 651,
+    "height": 406
+  },
+  "projects/eywa/curved-steel-assembly": {
+    "source": "Client-supplied Eywa project photo",
+    "width": 1280,
+    "height": 960
+  },
+  "projects/eywa/tubular-connections": {
+    "source": "Client-supplied Eywa project photo",
+    "width": 1280,
+    "height": 960
+  },
+  "projects/eywa/curved-steel-panel": {
+    "source": "Client-supplied Eywa project photo",
+    "width": 1280,
+    "height": 960
+  },
+  "projects/eywa/coated-steel-finish": {
+    "source": "Client-supplied Eywa project photo",
+    "width": 1280,
+    "height": 960
+  },
+  "projects/eywa/curved-tubular-members": {
+    "source": "Client-supplied Eywa project photo",
+    "width": 1280,
+    "height": 960
   }
 }

@@ -16,7 +16,7 @@ export default function Facilities() {
     <section className="section wrap">
       <div className="site-facts">
         <div><SectionLabel>{company.industrialCity}</SectionLabel><h2>Engineering and production on one site</h2><ButtonLink href="/facilities/machinery-equipment" variant="dark" withIcon={false}>Machinery &amp; Equipment</ButtonLink></div>
-        <div><strong>{company.fabricationCapacity.limit} <small>{company.fabricationCapacity.unit}</small></strong><p>Fabrication capacity. {company.fabricationCapacity.qualifier}</p><p>{company.facilityArea.value.toLocaleString("en-US")} sq ft site · DM Plot {company.plot}</p></div>
+        <div><strong>{company.fabricationCapacity.limit} <small>{company.fabricationCapacity.unit}</small></strong><p>Annual fabrication capacity. {company.fabricationCapacity.qualifier}</p><p>{company.facilityArea.size} {company.facilityArea.unit} · DM Plot {company.plot}</p></div>
       </div>
       <div className="facility-list">{facilities.map(({ title, photos, text }) => <article className="split facility-item" key={title}>
         {photos.length === 1

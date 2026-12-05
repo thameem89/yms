@@ -10,7 +10,7 @@ export const metadata = pageMetadata("Structural Steel Projects", intro, "/proje
 export default function Projects() {
   return <>
     <PageHero title="Structural steel projects" label="Projects" intro={intro} href="/projects" image={leadPhoto} alt="Steel bridge gantry being installed at City Walk at night" photoCaption="City Walk Bridge Gantry during nighttime installation" />
-    <section className="section wrap"><SectionLabel>Project portfolio</SectionLabel><h2>Explore our work</h2><ProjectBrowser projects={projectPortfolio.map(({ slug, name, category, location, image, imageAlt, scope }) => ({ slug, name, category, location, image, imageAlt, scope }))} /></section>
+    <section className="section wrap"><SectionLabel>Project portfolio</SectionLabel><h2>Explore our work</h2><ProjectBrowser projects={projectPortfolio.map(({ slug, name, category, additionalCategories, location, image, imageAlt, scope }) => ({ slug, name, category, additionalCategories, location, image, imageAlt, scope }))} /></section>
     <ContactBand />
   </>;
 }
