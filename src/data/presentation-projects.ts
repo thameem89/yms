@@ -102,9 +102,9 @@ export const presentationProjects = [
     client: "Danube Developers",
     consultant: "NEB",
     contractor: "Beijing Emirates",
-    overview: "A residential tower project with a YMS package covering structural shear plates.",
-    scope: "Shear plates.",
-    scopeItems: ["Structural steel shear plates."],
+    overview: "A residential tower project with shear plates in composite shear walls.",
+    scope: "Shear plates in composite shear walls.",
+    scopeItems: ["Fabrication of structural steel shear plates.", "Erection of structural steel shear plates."],
   }, "site-shear-plates", "shear-plate-installation"),
   presentationProject("arabian-ranches-3", {
     name: "Arabian Ranches 3",

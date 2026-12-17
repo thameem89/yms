@@ -38,7 +38,6 @@ export default async function ProjectDetail({ params }: Props) {
   const fields = [
     ["Location", project.location], ["Sector", project.category],
     ["Project Client", project.client], ["Owner / Employer", project.owner], ["Consultant", project.consultant],
-    [project.owner ? "Contractor" : "Main Contractor", project.contractor],
     ...Object.entries(project.facts ?? {}),
   ];
   const related = projects

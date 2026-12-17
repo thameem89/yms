@@ -199,6 +199,7 @@ test("sitemap routes render and internal links are covered", async ({ request },
     expect(html, path).toContain('property="og:title"');
     expect(html, path).toContain('name="description"');
     expect(html.match(/<h1[ >]/g), path).toHaveLength(1);
+    if (path.startsWith("/projects/")) expect(html, path).not.toMatch(/<dt>(?:Main )?Contractor<\/dt>/);
     for (const [, href] of html.matchAll(/<a[^>]+href="(\/[^"]*)"/g)) {
       const target = href.split(/[#?]/)[0];
       if (target.startsWith("/policies/") && target.endsWith(".pdf")) continue;

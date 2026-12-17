@@ -39,7 +39,7 @@ export default function Home() {
     </section>
 
     <section className="section wrap split home-intro" id="about">
-      <div><SectionLabel>About YMS Engineering</SectionLabel><h2>Structural steel, from design to installation</h2></div>
+      <div><SectionLabel>About YMS Engineering</SectionLabel><h2>Structural steel manufacturing and contracting experience</h2></div>
       <div>
         <p className="lead">From our {company.industrialCity} facility, we deliver hot-rolled structural steel and pre-engineered buildings for the UAE and GCC.</p>
         <p>Our work spans high-rise towers, bridges, airport hangars, workshops, warehouses and shopping malls. We also fabricate architectural steel structures, including stairs, canopies and mild steel fit-out.</p>
